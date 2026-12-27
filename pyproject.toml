@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-memory-kit"
+version = "0.1.0"
+description = "Lightweight SQLite episodic & working memory engine with hybrid FTS5 BM25 retrieval, TTL expiration, provenance, and strict multi-tenant isolation."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Datamatix.pro Engineering", email = "info@datamatix.pro"},
+]
+keywords = ["ai-agents", "memory", "sqlite", "fts5", "bm25", "multi-tenant", "agentic-ai"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Database :: Database Engines/Servers",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+]
+
+[project.scripts]
+agent-memory = "agent_memory_kit.cli:main"
+
+[project.urls]
+Homepage = "https://datamatix.pro"
+Repository = "https://github.com/datamatixpro/agent-memory-kit"
+Issues = "https://github.com/datamatixpro/agent-memory-kit/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
